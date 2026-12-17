@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova · AI 数字员工工作台</title>
+  <meta name="description" content="Nova 是一支由 AI 驱动的数字员工团队，覆盖客服、销售、研发、运营与人才岗位，7×24 小时协同工作。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <div class="brand-text">
+          <strong>Nova</strong>
+          <span>AI 数字员工工作台</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <div class="nav-label">工作空间</div>
+        <button class="nav-item active" data-view="team">
+          <span class="nav-ico">▦</span> 员工团队
+        </button>
+        <button class="nav-item" data-view="chat">
+          <span class="nav-ico">✦</span> 对话中心
+        </button>
+        <button class="nav-item" data-view="insights">
+          <span class="nav-ico">◔</span> 数据洞察
+        </button>
+
+        <div class="nav-label">我的数字员工</div>
+        <div class="mini-staff" id="miniStaff"></div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="status-dot"></div>
+        <div>
+          <strong>全员在线</strong>
+          <span>5 位员工 · 7×24 小时</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 主内容 -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">员工团队</h1>
+          <p id="pageSubtitle">管理并调度你的 AI 数字员工</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="metric-pill"><span>今日任务</span><strong id="metricTasks">128</strong></div>
+          <div class="metric-pill"><span>完成率</span><strong id="metricRate">96.4%</strong></div>
+          <button class="btn-primary" id="newTaskBtn">＋ 指派任务</button>
+        </div>
+      </header>
+
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+
+  <!-- 对话浮窗 -->
+  <div class="chat-panel" id="chatPanel" aria-hidden="true">
+    <div class="chat-head">
+      <div class="chat-person">
+        <div class="avatar" id="chatAvatar">客</div>
+        <div>
+          <strong id="chatName">数字员工</strong>
+          <span id="chatRole">正在为你服务</span>
+        </div>
+      </div>
+      <button class="icon-btn" id="closeChat">✕</button>
+    </div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="输入消息，回车发送…" autocomplete="off" />
+      <button id="sendBtn">发送</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
