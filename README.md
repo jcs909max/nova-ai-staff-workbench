@@ -1,28 +1,72 @@
 # Nova · AI 数字员工工作台
 
-一个纯前端的 AI 数字员工团队演示应用。无需后端、无需构建工具，直接用浏览器打开即可运行。
+一个由**真实大模型**驱动的 AI 数字员工团队应用。前端负责交互，轻量 Node 后端安全代理大模型调用并持久化对话历史。零第三方依赖（仅用 Node.js 内置模块），开箱即用。
 
 ## 功能
 
-- **员工团队**：展示 5 位数字员工（客服、销售、研发、运营、招聘），含岗位、能力标签与工作负载。
-- **对话中心**：查看与各位数字员工的近期协作记录。
-- **数据洞察**：团队运营指标与员工绩效总览。
-- **实时对话**：点击任意员工可打开对话浮窗，发送模拟消息并获得角色化回复。
+- **真实 AI 对话**：5 位数字员工（客服、销售、研发、运营、招聘）各有独立人设，由大模型实时生成回复。
+- **多轮上下文**：每次对话携带该员工的历史消息，能记住之前说了什么。
+- **历史持久化**：对话保存在服务端本地 `data/history.json`，刷新页面或重启服务后依然存在。
+- **按员工隔离**：每位员工拥有独立的对话线程，互不干扰。
+- **安全**：API Key 只存在服务端环境变量，绝不下发到浏览器；`.env` 与 `data/` 已被 Git 忽略。
+- **团队 / 对话中心 / 数据洞察**：完整的工作台界面，支持查看与清空对话历史。
 
-## 运行
+## 快速开始
 
-直接用浏览器打开 `index.html`，或在项目目录启动任意静态服务器：
+### 1. 配置大模型
+
+复制配置模板并填写：
 
 ```bash
-python -m http.server 8000
-# 然后访问 http://localhost:8000
+cp .env.example .env
 ```
+
+编辑 `.env`，填入你的大模型接口信息（支持任意 OpenAI 兼容接口）：
+
+```env
+LLM_BASE_URL=https://api.openai.com/v1
+LLM_API_KEY=sk-你的真实密钥
+LLM_MODEL=gpt-4o-mini
+PORT=3000
+```
+
+常见服务商示例：
+- DeepSeek：`LLM_BASE_URL=https://api.deepseek.com/v1`，`LLM_MODEL=deepseek-chat`
+- 通义千问：`LLM_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1`，`LLM_MODEL=qwen-plus`
+- Kimi：`LLM_BASE_URL=https://api.moonshot.cn/v1`，`LLM_MODEL=moonshot-v1-8k`
+
+### 2. 启动服务
+
+需要 Node.js 20+（用于 `--env-file` 自动加载 `.env`）：
+
+```bash
+node --env-file=.env server.js
+```
+
+浏览器打开 <http://localhost:3000>。
+
+### 3. 使用
+
+在「员工团队」或「对话中心」点击任意数字员工 → 打开对话浮窗 → 输入消息回车发送。右上角 `⌫` 可清空当前员工的对话历史。
 
 ## 技术栈
 
-- HTML5 / CSS3 / 原生 JavaScript（零依赖）
-- 深色 SaaS 风格界面，响应式布局
+- 前端：原生 HTML / CSS / JavaScript（零依赖）
+- 后端：Node.js 内置 `http` / `fs` / `path`（零第三方依赖）
+- 大模型：OpenAI 兼容 Chat Completions API
+- 存储：本地 JSON 文件（原子写入）
 
-## 说明
+## API
 
-本项目为演示用途，所有数据与对话均为本地模拟，不涉及真实 AI 接口调用。
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/api/config` | 模型是否已配置（不暴露密钥） |
+| GET | `/api/history?staff=id` | 读取某员工对话历史 |
+| POST | `/api/chat` | `{ staffId, message }` → 调用大模型并持久化 |
+| DELETE | `/api/history?staff=id` | 清空某员工历史 |
+
+## 安全说明
+
+- `.env`（含密钥）与 `data/`（含对话）均已加入 `.gitignore`，不会被提交。
+- 历史最多保留每位员工最近 40 条消息，避免无限增长。
+- 对话内容仅保存在你本机；请勿在演示环境输入敏感信息。

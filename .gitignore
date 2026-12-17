@@ -13,3 +13,10 @@ Thumbs.db
 *.log
 *.tmp
 *.swp
+
+# 环境变量与对话历史（含密钥/隐私，禁止提交）
+.env
+data/
+
+# 项目内部数据
+.workbuddy/
